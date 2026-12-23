@@ -2,12 +2,14 @@ import Booking from "../models/Booking.js";
 import Payment from "../models/Payment.js";
 import Turf from "../models/Turf.js";
 import AppError from "../utils/AppError.js";
-import { refundPayment } from "../utils/stripe.js";
+import { expireCheckout, refundPayment } from "../utils/stripe.js";
 import { hasStarted, isGameOver } from "../utils/time.js";
 import { newestGameFirst, withPaymentStatus } from "../utils/bookingHelpers.js";
 
 // Sets a booking to cancelled. If it was paid, the money goes back first.
-async function cancelAndRefund(booking) {
+// If it was not paid yet, its Stripe page is closed so it can't be paid later.
+export async function cancelAndRefund(booking) {
+  if (booking.status === "pending") await expireCheckout(booking.stripeSessionId);
   const payment = await Payment.findOne({ bookingId: booking._id, status: "succeeded" });
   if (payment) {
     await refundPayment(payment); // Stripe refund first: if it fails, nothing changes

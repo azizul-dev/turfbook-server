@@ -21,3 +21,13 @@ export async function refundPayment(payment) {
     throw new AppError(502, "Stripe could not refund this payment. Please try again");
   }
 }
+
+// Close an unpaid Stripe Checkout page, so nobody can pay for a booking we cancelled
+export async function expireCheckout(sessionId) {
+  if (!sessionId || !env.stripeSecretKey) return;
+  try {
+    await getStripe().checkout.sessions.expire(sessionId);
+  } catch {
+    // already paid, expired or completed: nothing to close
+  }
+}

@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import helmet from "helmet";
 import { env } from "./config/env.js";
 import { connectDB } from "./config/db.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
@@ -11,7 +12,10 @@ import paymentRoutes from "./routes/payment.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
 
 const app = express();
-app.disable("x-powered-by"); // don't tell visitors which framework we use
+app.set("trust proxy", 1); // on Vercel, read the visitor's real IP (used by the login rate limit)
+
+// 0. Security headers (no sniffing, no framing, HSTS ...). Also hides "X-Powered-By: Express".
+app.use(helmet());
 
 // 1. Allow the frontend to call us and send its cookie
 app.use(cors({ origin: env.clientUrl, credentials: true }));

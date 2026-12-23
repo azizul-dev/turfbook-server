@@ -14,7 +14,7 @@ export const turfSchema = z
       .max(20000, "Price can't be more than ৳20,000"),
     openHour: z.number("Choose the opening time").int().min(0).max(23),
     closeHour: z.number("Choose the closing time").int().min(1).max(24),
-    image: z.url("Enter a valid image link (https://...)"),
+    image: z.url("Enter a valid image link (https://...)").startsWith("https://", "Use a secure image link that starts with https://"),
     description: z.string("Write a description").trim().min(20, "Write at least 20 characters").max(500, "Keep it under 500 characters"),
     facilities: z.array(z.string().max(30), "Pick at least one facility").min(1, "Pick at least one facility").max(20),
   })

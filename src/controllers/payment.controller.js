@@ -3,7 +3,7 @@ import Payment from "../models/Payment.js";
 import Turf from "../models/Turf.js";
 import AppError from "../utils/AppError.js";
 import { env } from "../config/env.js";
-import { getStripe } from "../utils/stripe.js";
+import { expireCheckout, getStripe, refundPayment } from "../utils/stripe.js";
 import { nowInDhaka } from "../utils/time.js";
 
 const HOLD_MINUTES = 30; // a slot is held this long while the player pays on Stripe
@@ -25,6 +25,15 @@ export async function createCheckout(req, res) {
     { turfId, date, startHour, status: "pending", createdAt: { $lt: expired } },
     { status: "cancelled" },
   );
+
+  // One unpaid slot per player at a time, so nobody can hold many slots without paying.
+  // Starting a new checkout closes the player's older unpaid ones.
+  const unpaid = await Booking.find({ customerId: req.user._id, status: "pending" });
+  for (const old of unpaid) {
+    await expireCheckout(old.stripeSessionId);
+    old.status = "cancelled";
+    await old.save();
+  }
 
   // Hold the slot. The unique index rejects it if someone else already has it.
   let booking;
@@ -88,6 +97,12 @@ export async function verifyPayment(req, res) {
     session.metadata?.bookingId === booking._id.toString() &&
     session.amount_total === booking.amount * 100;
   if (!paidInFull) throw new AppError(402, "Payment was not completed");
+
+  // Rare case: the booking was cancelled while the player was still paying. Give the money back.
+  if (booking.status === "cancelled") {
+    await refundPayment({ transactionId: session.payment_intent });
+    throw new AppError(409, "This booking was cancelled, so the payment was refunded.");
+  }
 
   if (booking.status === "pending") {
     booking.status = "paid";
