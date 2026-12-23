@@ -22,7 +22,17 @@ const idFor = (shortId) => {
 };
 
 await connectDB();
-console.log("Connected. Removing old data...");
+
+// SAFETY: the seed deletes data, so it only runs on a database named "turfbook".
+// A connection string without a database name connects to "test", which may hold other projects.
+const dbName = mongoose.connection.db.databaseName;
+if (dbName !== "turfbook") {
+  console.error(`Stopped: connected to database "${dbName}", not "turfbook". Nothing was changed.`);
+  console.error('Add the database name to MONGODB_URI, e.g. ...mongodb.net/turfbook?retryWrites=true');
+  await mongoose.disconnect();
+  process.exit(1);
+}
+console.log(`Connected to "${dbName}". Removing old TurfBook data...`);
 await Promise.all([User.deleteMany(), Turf.deleteMany(), Booking.deleteMany(), Payment.deleteMany()]);
 
 const password = await bcrypt.hash(DEMO_PASSWORD, 10);
