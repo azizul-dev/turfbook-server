@@ -1,0 +1,398 @@
+{
+  "users": [
+    {
+      "_id": "u1",
+      "name": "Admin TurfBook",
+      "email": "admin@turfbook.com",
+      "photo": "https://i.pravatar.cc/150?img=12",
+      "role": "admin",
+      "status": "active",
+      "createdAt": "2026-11-01"
+    },
+    {
+      "_id": "u2",
+      "name": "Rakib Hasan",
+      "email": "rakib.owner@turfbook.com",
+      "photo": "https://i.pravatar.cc/150?img=33",
+      "role": "owner",
+      "status": "active",
+      "createdAt": "2026-11-05"
+    },
+    {
+      "_id": "u3",
+      "name": "Nusrat Jahan",
+      "email": "nusrat.owner@turfbook.com",
+      "photo": "https://i.pravatar.cc/150?img=47",
+      "role": "owner",
+      "status": "active",
+      "createdAt": "2026-11-08"
+    },
+    {
+      "_id": "u4",
+      "name": "Tanvir Ahmed",
+      "email": "tanvir@gmail.com",
+      "photo": "https://i.pravatar.cc/150?img=15",
+      "role": "customer",
+      "status": "active",
+      "createdAt": "2026-11-20"
+    },
+    {
+      "_id": "u5",
+      "name": "Sadia Islam",
+      "email": "sadia@gmail.com",
+      "photo": "https://i.pravatar.cc/150?img=45",
+      "role": "customer",
+      "status": "active",
+      "createdAt": "2026-12-02"
+    },
+    {
+      "_id": "u6",
+      "name": "Imran Khan",
+      "email": "imran@gmail.com",
+      "photo": "https://i.pravatar.cc/150?img=59",
+      "role": "customer",
+      "status": "blocked",
+      "createdAt": "2026-12-10"
+    }
+  ],
+  "turfs": [
+    {
+      "_id": "t1",
+      "name": "Green Arena",
+      "category": "Football",
+      "area": "Mirpur",
+      "address": "Road 10, Section 2, Mirpur, Dhaka",
+      "pricePerHour": 2500,
+      "openHour": 6,
+      "closeHour": 23,
+      "image": "https://images.unsplash.com/photo-1556056504-5c7696c4c28d?w=800&h=600&fit=crop&q=75",
+      "description": "A 7-a-side artificial turf with bright floodlights. Good for evening matches with friends and office teams.",
+      "facilities": [
+        "Floodlights",
+        "Changing room",
+        "Parking",
+        "Drinking water"
+      ],
+      "rating": 4.8,
+      "ownerId": "u2"
+    },
+    {
+      "_id": "t2",
+      "name": "Kickoff Turf",
+      "category": "Football",
+      "area": "Dhanmondi",
+      "address": "Road 27, Dhanmondi, Dhaka",
+      "pricePerHour": 3000,
+      "openHour": 7,
+      "closeHour": 23,
+      "image": "https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?w=800&h=600&fit=crop&q=75",
+      "description": "Rooftop 5-a-side turf in the middle of Dhanmondi. Easy to reach and popular on weekends.",
+      "facilities": [
+        "Floodlights",
+        "Washroom",
+        "Cafe",
+        "Ball rental"
+      ],
+      "rating": 4.6,
+      "ownerId": "u2"
+    },
+    {
+      "_id": "t3",
+      "name": "Uttara Sports Zone",
+      "category": "Football",
+      "area": "Uttara",
+      "address": "Sector 13, Uttara, Dhaka",
+      "pricePerHour": 2200,
+      "openHour": 6,
+      "closeHour": 22,
+      "image": "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&h=600&fit=crop&q=75",
+      "description": "Wide 8-a-side pitch with fresh FIFA-standard grass. Morning slots are the cheapest in the area.",
+      "facilities": [
+        "Floodlights",
+        "Parking",
+        "Changing room"
+      ],
+      "rating": 4.5,
+      "ownerId": "u3"
+    },
+    {
+      "_id": "t4",
+      "name": "Boundary Cricket Ground",
+      "category": "Cricket",
+      "area": "Bashundhara",
+      "address": "Block C, Bashundhara R/A, Dhaka",
+      "pricePerHour": 3500,
+      "openHour": 6,
+      "closeHour": 22,
+      "image": "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=800&h=600&fit=crop&q=75",
+      "description": "Box cricket ground with nets and stumps provided. Perfect for tape-tennis and practice sessions.",
+      "facilities": [
+        "Floodlights",
+        "Nets",
+        "Equipment",
+        "Parking"
+      ],
+      "rating": 4.7,
+      "ownerId": "u3"
+    },
+    {
+      "_id": "t5",
+      "name": "Pitch Point",
+      "category": "Cricket",
+      "area": "Mohammadpur",
+      "address": "Tajmahal Road, Mohammadpur, Dhaka",
+      "pricePerHour": 2800,
+      "openHour": 7,
+      "closeHour": 22,
+      "image": "https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800&h=600&fit=crop&q=75",
+      "description": "Indoor-style cricket box with a smooth surface and a scoreboard.",
+      "facilities": [
+        "Scoreboard",
+        "Washroom",
+        "Drinking water"
+      ],
+      "rating": 4.3,
+      "ownerId": "u2"
+    },
+    {
+      "_id": "t6",
+      "name": "Shuttle Hub",
+      "category": "Badminton",
+      "area": "Gulshan",
+      "address": "Gulshan Avenue, Gulshan 1, Dhaka",
+      "pricePerHour": 1200,
+      "openHour": 6,
+      "closeHour": 23,
+      "image": "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=800&h=600&fit=crop&q=75",
+      "description": "Two indoor badminton courts with wooden floor and proper lighting.",
+      "facilities": [
+        "Indoor",
+        "AC",
+        "Racket rental",
+        "Washroom"
+      ],
+      "rating": 4.9,
+      "ownerId": "u3"
+    },
+    {
+      "_id": "t7",
+      "name": "Goal Masters",
+      "category": "Football",
+      "area": "Banani",
+      "address": "Road 11, Banani, Dhaka",
+      "pricePerHour": 3200,
+      "openHour": 8,
+      "closeHour": 23,
+      "image": "https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=800&h=600&fit=crop&q=75",
+      "description": "Premium turf with soft grass and a small seating area for friends and family.",
+      "facilities": [
+        "Floodlights",
+        "Seating",
+        "Cafe",
+        "Parking"
+      ],
+      "rating": 4.4,
+      "ownerId": "u2"
+    },
+    {
+      "_id": "t8",
+      "name": "Badda Football Park",
+      "category": "Football",
+      "area": "Badda",
+      "address": "Merul Badda, Dhaka",
+      "pricePerHour": 1800,
+      "openHour": 6,
+      "closeHour": 22,
+      "image": "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=800&h=600&fit=crop&q=75",
+      "description": "Budget friendly 6-a-side turf. Great choice for students and regular practice.",
+      "facilities": [
+        "Floodlights",
+        "Drinking water"
+      ],
+      "rating": 4.2,
+      "ownerId": "u3"
+    }
+  ],
+  "bookings": [
+    {
+      "_id": "b1",
+      "turfId": "t1",
+      "turfName": "Green Arena",
+      "customerId": "u4",
+      "customerName": "Tanvir Ahmed",
+      "date": "2026-12-28",
+      "startHour": 18,
+      "amount": 2500,
+      "status": "paid",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "_id": "b2",
+      "turfId": "t2",
+      "turfName": "Kickoff Turf",
+      "customerId": "u4",
+      "customerName": "Tanvir Ahmed",
+      "date": "2026-12-30",
+      "startHour": 20,
+      "amount": 3000,
+      "status": "approved",
+      "createdAt": "2026-12-19"
+    },
+    {
+      "_id": "b3",
+      "turfId": "t6",
+      "turfName": "Shuttle Hub",
+      "customerId": "u5",
+      "customerName": "Sadia Islam",
+      "date": "2026-12-27",
+      "startHour": 7,
+      "amount": 1200,
+      "status": "pending",
+      "createdAt": "2026-12-21"
+    },
+    {
+      "_id": "b4",
+      "turfId": "t4",
+      "turfName": "Boundary Cricket Ground",
+      "customerId": "u5",
+      "customerName": "Sadia Islam",
+      "date": "2026-12-15",
+      "startHour": 16,
+      "amount": 3500,
+      "status": "completed",
+      "createdAt": "2026-12-10"
+    },
+    {
+      "_id": "b5",
+      "turfId": "t1",
+      "turfName": "Green Arena",
+      "customerId": "u5",
+      "customerName": "Sadia Islam",
+      "date": "2026-12-12",
+      "startHour": 21,
+      "amount": 2500,
+      "status": "cancelled",
+      "createdAt": "2026-12-08"
+    },
+    {
+      "_id": "b6",
+      "turfId": "t3",
+      "turfName": "Uttara Sports Zone",
+      "customerId": "u4",
+      "customerName": "Tanvir Ahmed",
+      "date": "2026-12-18",
+      "startHour": 6,
+      "amount": 2200,
+      "status": "completed",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "_id": "b7",
+      "turfId": "t1",
+      "turfName": "Green Arena",
+      "customerId": "u5",
+      "customerName": "Sadia Islam",
+      "date": "2026-12-24",
+      "startHour": 19,
+      "amount": 2500,
+      "status": "approved",
+      "createdAt": "2026-12-21"
+    },
+    {
+      "_id": "b8",
+      "turfId": "t1",
+      "turfName": "Green Arena",
+      "customerId": "u4",
+      "customerName": "Tanvir Ahmed",
+      "date": "2026-12-24",
+      "startHour": 20,
+      "amount": 2500,
+      "status": "paid",
+      "createdAt": "2026-12-22"
+    },
+    {
+      "_id": "b9",
+      "turfId": "t5",
+      "turfName": "Pitch Point",
+      "customerId": "u4",
+      "customerName": "Tanvir Ahmed",
+      "date": "2026-12-26",
+      "startHour": 16,
+      "amount": 2800,
+      "status": "pending",
+      "createdAt": "2026-12-22"
+    }
+  ],
+  "payments": [
+    {
+      "_id": "p1",
+      "bookingId": "b1",
+      "customerName": "Tanvir Ahmed",
+      "turfName": "Green Arena",
+      "amount": 2500,
+      "transactionId": "pi_demo_1001",
+      "status": "succeeded",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "_id": "p2",
+      "bookingId": "b2",
+      "customerName": "Tanvir Ahmed",
+      "turfName": "Kickoff Turf",
+      "amount": 3000,
+      "transactionId": "pi_demo_1002",
+      "status": "succeeded",
+      "createdAt": "2026-12-19"
+    },
+    {
+      "_id": "p3",
+      "bookingId": "b4",
+      "customerName": "Sadia Islam",
+      "turfName": "Boundary Cricket Ground",
+      "amount": 3500,
+      "transactionId": "pi_demo_1003",
+      "status": "succeeded",
+      "createdAt": "2026-12-10"
+    },
+    {
+      "_id": "p4",
+      "bookingId": "b5",
+      "customerName": "Sadia Islam",
+      "turfName": "Green Arena",
+      "amount": 2500,
+      "transactionId": "pi_demo_1004",
+      "status": "refunded",
+      "createdAt": "2026-12-08"
+    },
+    {
+      "_id": "p5",
+      "bookingId": "b6",
+      "customerName": "Tanvir Ahmed",
+      "turfName": "Uttara Sports Zone",
+      "amount": 2200,
+      "transactionId": "pi_demo_1005",
+      "status": "succeeded",
+      "createdAt": "2026-12-14"
+    },
+    {
+      "_id": "p6",
+      "bookingId": "b7",
+      "customerName": "Sadia Islam",
+      "turfName": "Green Arena",
+      "amount": 2500,
+      "transactionId": "pi_demo_1006",
+      "status": "succeeded",
+      "createdAt": "2026-12-21"
+    },
+    {
+      "_id": "p7",
+      "bookingId": "b8",
+      "customerName": "Tanvir Ahmed",
+      "turfName": "Green Arena",
+      "amount": 2500,
+      "transactionId": "pi_demo_1007",
+      "status": "succeeded",
+      "createdAt": "2026-12-22"
+    }
+  ]
+}
