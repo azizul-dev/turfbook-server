@@ -69,7 +69,8 @@ export async function createCheckout(req, res) {
       metadata: { bookingId: booking._id.toString() },
       expires_at: Math.floor(Date.now() / 1000) + HOLD_MINUTES * 60,
       success_url: `${env.clientUrl}/payment/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${env.clientUrl}/turfs/${turfId}`,
+      // "Back" on Stripe's page: the frontend frees the held slot right away (PATCH /bookings/:id/cancel)
+      cancel_url: `${env.clientUrl}/payment/cancelled?booking=${booking._id}`,
     });
     booking.stripeSessionId = session.id;
     await booking.save();
