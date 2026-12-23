@@ -1,7 +1,10 @@
 # TurfBook — Server
 
 REST API for **TurfBook**, a turf booking platform for Dhaka. Built with Express 5, MongoDB (Mongoose), JWT and Stripe.
-Frontend: [turfbook-client](https://github.com/azizul-dev/turfbook-client)
+
+**[Live site](https://turfbook-client-six.vercel.app)** · **[Live API](https://turfbook-server-sigma.vercel.app)** · **[Frontend repo](https://github.com/azizul-dev/turfbook-client)**
+
+Demo accounts (password `Demo@123`): customer `tanvir@gmail.com`, owner `rakib.owner@turfbook.com`, admin `admin@turfbook.com`.
 
 ## Run locally
 
@@ -40,6 +43,15 @@ The JWT is stored in an **httpOnly, sameSite=lax cookie**, which is also `secure
 - **Payment is verified on the server.** Checkout holds the slot with a `pending` booking for 30 minutes and creates a Stripe Checkout session. The price comes from the database. After payment, `/payments/verify` asks Stripe whether the session was really paid in full before the booking becomes `paid`.
 - **Ownership:** owners change only their own turfs and bookings. A turf with paid or approved bookings can't be deleted.
 - **Admin** can change roles and block users, but never their own account.
+- **One unpaid slot per player.** Starting a new checkout closes the player's older unpaid one, so nobody can hold many slots without paying. Pressing "Back" on Stripe frees the slot at once.
+
+## Other protections
+
+- **helmet** adds security headers (HSTS, no sniffing, no framing) and hides `X-Powered-By`.
+- **Rate limit:** 10 wrong login/register tries per 15 minutes per IP.
+- **NoSQL injection:** zod only accepts plain strings and numbers, so objects like `{ "$ne": null }` are rejected.
+- **Errors** never show stack traces. Unexpected errors return a plain "Something went wrong" message.
+- **Image links** must start with `https://`.
 
 ## API
 
